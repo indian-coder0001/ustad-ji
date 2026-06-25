@@ -12,6 +12,7 @@ const navLinks = [
   { href: "/#how-it-works", label: "How It Works" },
   { href: "/#faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
+  { href: "/worker/dashboard", label: "Worker Portal" },
 ];
 
 export default function Navbar() {
@@ -54,6 +55,11 @@ export default function Navbar() {
             <div className="h-9 w-36 animate-pulse rounded-xl bg-gray-200/80" />
           ) : isAuthenticated ? (
             <>
+              <Link href="/dashboard">
+                <Button variant="ghost" size="sm">
+                  Dashboard
+                </Button>
+              </Link>
               <Link href="/profile">
                 <Button variant="ghost" size="sm">
                   Profile
@@ -65,6 +71,11 @@ export default function Navbar() {
             </>
           ) : (
             <>
+              <Link href="/worker/login">
+                <Button variant="ghost" size="sm">
+                  Worker Login
+                </Button>
+              </Link>
               <Link href="/login">
                 <Button variant="ghost" size="sm">
                   Login
@@ -121,6 +132,11 @@ export default function Navbar() {
               </>
             ) : (
               <>
+                <Link href="/worker/login" onClick={() => setMobileOpen(false)}>
+                  <Button variant="ghost" size="sm" className="w-full">
+                    Worker Login
+                  </Button>
+                </Link>
                 <Link href="/login" onClick={() => setMobileOpen(false)}>
                   <Button variant="ghost" size="sm" className="w-full">
                     Login

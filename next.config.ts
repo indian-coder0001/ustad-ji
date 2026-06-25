@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
         source: "/backend/:path*",
         destination: "https://mistripoint-backend-1.onrender.com/:path*",
       },
+      {
+        source: "/worker-api/:path*",
+        destination: "https://mistripoint-1.onrender.com/:path*",
+      },
     ];
   },
 };
